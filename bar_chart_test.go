@@ -540,7 +540,17 @@ func TestBarChart(t *testing.T) {
 				opt.Legend = LegendOption{Vertical: Ptr(true), SeriesNames: []string{"North", "South"}}
 				return opt
 			},
-			pngCRC: 0x27e888b3,
+			pngCRC: 0x787d000d,
+		},
+		{
+			name: "top_axis_negative_baseline",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{0, -5, -511, -1000, -107120}})
+				opt.ValueAxis[0] = ValueAxisOption{Min: Ptr(-120000.0), Max: Ptr(0.0)}
+				opt.CategoryAxis = CategoryAxisOption{Position: PositionTop, Labels: []string{"A", "B", "C", "D", "E"}}
+				return opt
+			},
+			pngCRC: 0xe1d31bee,
 		},
 	}
 

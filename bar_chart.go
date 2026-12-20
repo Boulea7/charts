@@ -253,9 +253,13 @@ func (b *barChart) renderVerticalBars(result *defaultRenderResult) (Box, error) 
 		yRange := result.valueAxisRanges[series.YAxisIndex]
 		baselineValue := max(min(0.0, yRange.max), yRange.min) // bars extend from zero, clamped to the axis range
 		basePx := yRange.getRestHeight(baselineValue)
-		// a baseline resting on the x-axis line (range minimum) needs bars to stop one row short of it
+		// Leave one row for the category axis stroke when it coincides with the baseline.
+		axisValue := yRange.min
+		if opt.CategoryAxis.Position == PositionTop && !flagIs(false, opt.CategoryAxis.Show) {
+			axisValue = yRange.max
+		}
 		baseGap := 0
-		if baselineValue == yRange.min {
+		if baselineValue == axisValue {
 			baseGap = 1
 		}
 		seriesThemeIndex := index
